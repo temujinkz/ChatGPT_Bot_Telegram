@@ -70,7 +70,6 @@ def APICheck(func):
         update, context = args[:2]
         _, _, _, chatid, _, _, _, message_thread_id, convo_id, _, _, _ = await GetMesageInfo(update, context, voice=False)
         from config import (
-            Users,
             get_robot,
             get_current_lang,
             CLAUDE_API,

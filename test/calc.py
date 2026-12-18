@@ -104,9 +104,9 @@ async def start_handler(update, context):
         text=banner, reply_markup=InlineKeyboardMarkup(buttons), quote=True
     )
 
-def get_dispatcher(bot):
-    """Create and return dispatcher instances"""
+def get_dispatcher(application):
+    """Register the calculator handlers on a python-telegram-bot Application."""
     application.add_handler(CommandHandler("calc", start_handler))
     application.add_handler(CallbackQueryHandler(button_press))
 
-    return dispatcher
+    return application

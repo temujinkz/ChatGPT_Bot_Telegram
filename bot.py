@@ -37,7 +37,6 @@ from config import (
 from utils.i18n import strings
 from utils.scripts import GetMesageInfo, safe_get, is_emoji
 
-from telegram.constants import ChatAction
 from telegram import BotCommand, InlineKeyboardMarkup, InlineQueryResultArticle, InputTextMessageContent, Update, ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRemove
 from telegram.ext import CommandHandler, MessageHandler, ApplicationBuilder, filters, CallbackQueryHandler, Application, AIORateLimiter, InlineQueryHandler
 
@@ -177,8 +176,10 @@ async def command_bot(update, context, language=None, prompt=translator_prompt, 
             reply_to_message_id=messageid,
         )
 
-async def delete_message(update, context, messageid = [], delay=60):
+async def delete_message(update, context, messageid=None, delay=60):
     await asyncio.sleep(delay)
+    if messageid is None:
+        messageid = []
     if isinstance(messageid, list):
         for mid in messageid:
             try:
